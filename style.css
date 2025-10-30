@@ -191,6 +191,43 @@ body {
     gap: 50px;
 }
 
+.header p {
+    animation-name: header-anim;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+}
+
+.header p.back {
+    animation-name: header-anim-back;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes header-anim-back {
+  from {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes header-anim {
+  from {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+
 .block{
     margin-bottom: 100px;
 }
@@ -199,6 +236,8 @@ body {
     height: 380px;
     margin: 0 245px;
     background-color: #ffffff;
+    position: relative;
+    z-index: 2;
 }
 
 .envelope-t{
@@ -251,19 +290,36 @@ body {
     cursor: pointer;
 }
 
-.letter{
+.view-more {
     display: none;
+    position: relative;
+}
+
+.view-more.opened {
+    display: block;
+}
+
+.letter{
+    display: flex;
     height: 320px;
     margin: 0 285px;
     background-color: #F7F7F7;
     flex-wrap: wrap;
     margin-bottom: 80px;
-    margin-top: -30px;
+    margin-top: -390px;
+    position: relative;
+    z-index: 1;
+}
+
+.letter.opened {
+    transition: all 1s;
+    margin-top: -20px;
 }
 
 .letter-t{
     width: 650px;
     padding-top: 10px;
+    margin-top: 28px;
 }
 
 .stamp-pic{
@@ -500,8 +556,16 @@ body {
     top: 85px;
 }
 
+.b-atom img{
+    width: 73px;
+}
+
 .s-atom .relative{
     top: 20px;
+}
+
+.s-atom img{
+    width: 40px;
 }
 
 .s-atom-h{
